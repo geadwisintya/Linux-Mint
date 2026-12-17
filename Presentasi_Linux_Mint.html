@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux Mint - Laporan Sistem Operasi</title>
+<style>
+:root{--g1:#0F2A1D;--g2:#87CF3E;--g3:#3F7F22;--lt:#F3F7EF;--tx:#1B2B22;--mu:#5A6B60;--soft:#B9D4C0;--dk2:#1B3D2B}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0a1a12;overflow:hidden;font-family:Calibri,"Segoe UI",Arial,sans-serif;color:var(--tx)}
+#stage{position:absolute;left:50%;top:50%;width:1000px;height:562px;transform-origin:center;overflow:hidden;background:var(--lt);box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.s{position:absolute;inset:0;padding:34px 56px;display:none;background:var(--lt)}
+.s.active{display:block}
+.s.dark{background:var(--g1);color:#fff}
+.chip{font-size:12px;font-weight:700;letter-spacing:2.5px;color:var(--g3)}
+h2{font-family:Cambria,Georgia,serif;font-size:32px;color:var(--g1);margin:4px 0 22px}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.12);padding:20px}
+.card.d{background:var(--g1);color:#fff}
+.num{width:42px;height:42px;border-radius:50%;background:var(--g2);color:var(--g1);font:700 16px Cambria,serif;display:flex;align-items:center;justify-content:center;flex:none}
+.ct{font:700 18px Cambria,serif;color:var(--g1);margin-bottom:8px}
+.row{display:flex;gap:16px}.col{display:flex;flex-direction:column;gap:14px}
+.big{font:700 38px Cambria,serif;color:var(--g3)}
+.mu{color:var(--mu)}ul{padding-left:20px;line-height:1.6;font-size:16px}
+.bar{background:var(--g1);color:#fff;border-radius:12px;padding:14px 20px;font-weight:700;font-size:16px}
+.bar.l{background:#E3F1D3;color:var(--g1)}
+.dot1,.dot2{position:absolute;border-radius:50%;background:var(--g2)}
+/* transitions */
+.s.active{animation-duration:.7s;animation-fill-mode:both;animation-timing-function:ease}
+.t-fade.active{animation-name:fade}.t-pushl.active{animation-name:pushl}.t-pushu.active{animation-name:pushu}
+.t-wipel.active{animation-name:wipel}.t-wiper.active{animation-name:wiper}
+.t-splith.active{animation-name:splith}.t-splitv.active{animation-name:splitv}
+.t-cover.active{animation-name:pushl;box-shadow:-20px 0 40px rgba(0,0,0,.25)}.t-zoom.active{animation-name:zoom}
+@keyframes fade{from{opacity:0}}
+@keyframes pushl{from{transform:translateX(100%)}}
+@keyframes pushu{from{transform:translateY(100%)}}
+@keyframes wipel{from{clip-path:inset(0 100% 0 0)}}
+@keyframes wiper{from{clip-path:inset(0 0 0 100%)}}
+@keyframes splith{from{clip-path:inset(50% 0)}}
+@keyframes splitv{from{clip-path:inset(0 50%)}}
+@keyframes zoom{from{transform:scale(.6);opacity:0}}
+#nav{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:10px;align-items:center;color:#cfe;font-size:14px;opacity:.75}
+#nav button{background:#1B3D2B;color:#fff;border:0;border-radius:8px;padding:6px 14px;font-size:16px;cursor:pointer}
+#nav button:hover{background:#3F7F22}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{background:var(--g1);color:#fff;text-align:left;padding:10px 14px}
+td{padding:10px 14px}tr:nth-child(odd) td{background:#E9F2E1}td:first-child{font-weight:700;color:var(--g1)}
+.cb{display:flex;align-items:flex-end;gap:10px;height:210px;border-bottom:2px solid #ccd6c9;padding:0 10px}
+.cb div{width:52px;border-radius:6px 6px 0 0;position:relative}
+.cb div b{position:absolute;top:-22px;left:0;right:0;text-align:center;font-size:14px}
+.grp{display:flex;flex-direction:column;align-items:center;flex:1}
+.grp .pair{display:flex;align-items:flex-end;gap:10px;height:210px}
+.grp small{margin-top:8px;font-size:14px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<section class="s dark t-fade">
+ <div class="dot1" style="right:-90px;top:-130px;width:430px;height:430px;opacity:.18"></div>
+ <div class="dot2" style="right:-60px;bottom:-110px;width:240px;height:240px;opacity:.32"></div>
+ <div style="margin-top:72px" class="chip"><span style="color:var(--g2)">TUGAS SISTEM OPERASI</span></div>
+ <div style="font:700 68px Cambria,serif;margin:6px 0 14px">Linux Mint</div>
+ <div style="font-size:22px;color:var(--soft);width:560px;line-height:1.35">Analisis Performa, Optimasi, Perbedaan dengan Mobile OS, dan Tren Riset Sistem Operasi</div>
+ <div style="margin-top:56px;font-size:18px;font-weight:700">Gea Dwi Sintya &nbsp;·&nbsp; NIM 51250094</div>
+ <div style="color:var(--soft);line-height:1.7;margin-top:4px">Informatika · Institut Teknologi Sains Bandung · 2026<br>Dosen Pengampu: Tiawan, S.Kom., M.Kom</div>
+</section>
+
+<section class="s t-pushl">
+ <div class="chip">AGENDA</div><h2>Empat pertanyaan yang dijawab</h2>
+ <div class="row" style="height:330px">
+  <div class="card" style="flex:1"><div class="num">1</div><div class="ct" style="margin-top:24px">Performa</div><p class="mu">Hasil studi dan catatan kritisnya</p></div>
+  <div class="card" style="flex:1"><div class="num">2</div><div class="ct" style="margin-top:24px">Optimasi</div><p class="mu">Langkah tuning dan sistem terdistribusi</p></div>
+  <div class="card" style="flex:1"><div class="num">3</div><div class="ct" style="margin-top:24px">Desktop vs Mobile</div><p class="mu">Android, iOS, dan HarmonyOS</p></div>
+  <div class="card" style="flex:1"><div class="num">4</div><div class="ct" style="margin-top:24px">Tren Riset</div><p class="mu">AI, agen, mikrokernel, cloud-native</p></div>
+ </div>
+</section>
+
+<section class="s t-wipel">
+ <div class="chip">PENDAHULUAN</div><h2>Mengapa Linux Mint?</h2>
+ <div class="row" style="gap:40px">
+  <div class="col" style="flex:1.3;gap:30px;font-size:19px;margin-top:10px">
+   <div class="row" style="align-items:center"><div class="num">1</div>Tampilan mirip Windows, ramah untuk pengguna baru Linux</div>
+   <div class="row" style="align-items:center"><div class="num">2</div>Anggapan "ringan" di forum perlu diuji dengan data</div>
+   <div class="row" style="align-items:center"><div class="num">3</div>Semua angka berasal dari jurnal dan sumber teknis yang disebut</div>
+  </div>
+  <div class="card d" style="flex:1;height:340px;padding:30px">
+   <div style="font:25px Cambria,serif;line-height:1.35">“Ringan” perlu dicek dengan data, bukan sekadar kesan.</div>
+   <div style="margin-top:80px;color:var(--g2);font-weight:700">Metode: studi literatur. Tanpa pengukuran sendiri.</div>
+  </div>
+ </div>
+</section>
+
+<section class="s t-splith">
+ <div class="chip">GAMBARAN UMUM</div><h2>Linux Mint seri 22</h2>
+ <div class="row">
+  <div class="card" style="flex:1"><div class="big">22.3</div>Versi terbaru seri 22, “Zena”</div>
+  <div class="card" style="flex:1"><div class="big">24.04</div>Basis Ubuntu LTS</div>
+  <div class="card" style="flex:1"><div class="big">6.14</div>Kernel HWE</div>
+  <div class="card" style="flex:1"><div class="big">2029</div>Dukungan keamanan hingga April</div>
+ </div>
+ <div class="row" style="margin-top:18px">
+  <div class="card" style="flex:1"><div class="ct">Tiga edisi desktop</div><ul><li>Cinnamon: edisi utama, modern</li><li>MATE: tampilan klasik</li><li>Xfce: paling ringan</li></ul></div>
+  <div class="card" style="flex:1"><div class="ct">Kebutuhan sistem</div><ul><li>RAM: minimum 2 GB, ideal 4 GB</li><li>Disk: minimum 20 GB, ideal 100 GB</li><li>Layar: minimum 1024 × 768</li></ul></div>
+ </div>
+</section>
+
+<section class="s t-pushu">
+ <div class="chip">ANALISIS PERFORMA</div><h2>Studi Sulaiman &amp; Raffi (2021)</h2>
+ <div class="row" style="gap:24px">
+  <div class="card" style="flex:1.2;height:360px">
+   <div class="ct" style="text-align:center">Penggunaan sumber daya (kondisi awal)</div>
+   <div class="cb" style="margin-top:34px">
+    <div class="grp"><div class="pair"><div style="height:5%;background:#9AA5A0;min-height:4px"><b>5%</b></div><div style="height:1.8%;background:#5FA32A;min-height:4px"><b>1,8%</b></div></div><small>CPU</small></div>
+    <div class="grp"><div class="pair"><div style="height:82%;background:#9AA5A0"><b>41%</b></div><div style="height:48%;background:#5FA32A"><b>24%</b></div></div><small>RAM</small></div>
+   </div>
+   <div style="display:flex;gap:18px;justify-content:center;margin-top:36px;font-size:14px"><span><i style="display:inline-block;width:12px;height:12px;background:#9AA5A0"></i> Windows 10</span><span><i style="display:inline-block;width:12px;height:12px;background:#5FA32A"></i> Linux Mint</span></div>
+  </div>
+  <div class="card" style="flex:1;height:360px">
+   <div class="ct">Cara uji</div><p class="mu" style="font-size:16px;line-height:1.4">Satu PC dual-boot: Steam, Discord, LibreOffice, Chrome, Firefox</p>
+   <div class="ct" style="margin-top:18px">Hasil</div>
+   <ul><li>Mint lebih cepat membuka aplikasi</li><li>Muat web: selisih maksimal sekitar 3 detik</li><li>Program latar 60 vs 41, tapi tetap lebih hemat</li></ul>
+  </div>
+ </div>
+</section>
+
+<section class="s t-wiper">
+ <div class="chip">ANALISIS PERFORMA</div><h2>Catatan kritis</h2>
+ <div class="row" style="gap:20px">
+  <div style="flex:1.3;display:grid;grid-template-columns:1fr 1fr;gap:16px">
+   <div class="card"><div class="num">1</div><p style="margin-top:22px;font-weight:700">Hanya memakai satu PC</p></div>
+   <div class="card"><div class="num">2</div><p style="margin-top:22px;font-weight:700">Alat ukur berbeda di kedua sistem</p></div>
+   <div class="card"><div class="num">3</div><p style="margin-top:22px;font-weight:700">Windows 10 bawaan vs satu konfigurasi Mint</p></div>
+   <div class="card"><div class="num">4</div><p style="margin-top:22px;font-weight:700">Penulis sendiri minta alat ukur lebih akurat</p></div>
+  </div>
+  <div class="card d" style="flex:1;padding:26px">
+   <div class="chip" style="color:var(--g2)">KESIMPULAN YANG AMAN</div>
+   <div style="font:23px Cambria,serif;line-height:1.35;margin:14px 0 22px">Pada satu studi, Mint terukur lebih hemat dari Windows 10. Bukan hukum umum.</div>
+   <div style="color:var(--soft);font-size:15px;line-height:1.45">Edisi desktop juga berpengaruh: lambatnya Cinnamon diperbaiki lewat commit GNOME (BetaNews, 2018).</div>
+  </div>
+ </div>
+</section>
+
+<section class="s t-cover">
+ <div class="chip">OPTIMASI</div><h2>Lima langkah mengoptimalkan Mint</h2>
+ <div class="col" style="gap:10px">
+  <div class="card row" style="align-items:center;padding:8px 14px"><div class="num">1</div><b style="width:190px;font:700 17px Cambria,serif">Ukur dulu</b>Cari bottleneck: I/O, memori, atau scheduler</div>
+  <div class="card row" style="align-items:center;padding:8px 14px"><div class="num">2</div><b style="width:190px;font:700 17px Cambria,serif">Buat snapshot</b>Pakai Timeshift sebelum mengubah sistem</div>
+  <div class="card row" style="align-items:center;padding:8px 14px"><div class="num">3</div><b style="width:190px;font:700 17px Cambria,serif">Rapikan autostart</b>Program latar memakai CPU dan RAM</div>
+  <div class="card row" style="align-items:center;padding:8px 14px"><div class="num">4</div><b style="width:190px;font:700 17px Cambria,serif">Pilih edisi desktop</b>Edisi lebih ringan cocok untuk perangkat lama</div>
+  <div class="card row" style="align-items:center;padding:8px 14px"><div class="num">5</div><b style="width:190px;font:700 17px Cambria,serif">Selalu perbarui</b>Perbaikan performa datang lewat pembaruan</div>
+ </div>
+ <div class="bar l" style="margin-top:14px">Hindari mematikan journaling ext4 di partisi utama: berisiko bagi data (PCWelt).</div>
+</section>
+
+<section class="s t-pushl">
+ <div class="chip">SISTEM TERDISTRIBUSI</div><h2>Linux Mint sebagai komputer pengelola</h2>
+ <div class="row" style="gap:30px">
+  <div style="flex:1">
+   <svg viewBox="0 0 400 250" width="100%">
+    <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#3F7F22"/></marker></defs>
+    <g stroke="#3F7F22" stroke-width="2.5" fill="none" marker-end="url(#a)"><path d="M135 120 L255 40"/><path d="M135 120 L255 120"/><path d="M135 120 L255 200"/></g>
+    <rect x="10" y="80" width="125" height="80" rx="12" fill="#0F2A1D"/>
+    <text x="72" y="116" text-anchor="middle" fill="#fff" font-family="Cambria,serif" font-weight="700" font-size="18">Linux Mint</text>
+    <text x="72" y="138" text-anchor="middle" fill="#87CF3E" font-size="14">pengelola</text>
+    <g fill="#fff" stroke="#d7e2d2"><rect x="260" y="12" width="130" height="56" rx="10"/><rect x="260" y="92" width="130" height="56" rx="10"/><rect x="260" y="172" width="130" height="56" rx="10"/></g>
+    <g fill="#3F7F22" font-weight="700" font-size="14" text-anchor="middle"><text x="325" y="45">Node: Ubuntu Server</text><text x="325" y="125">Node: Ubuntu Server</text><text x="325" y="205">Node: Ubuntu Server</text></g>
+    <text x="72" y="190" text-anchor="middle" fill="#3F7F22" font-weight="700" font-size="14">SSH · Docker · kubectl</text>
+   </svg>
+   <p class="mu" style="font-style:italic;font-size:15px">Studi Aqasizade dkk. (2024) memakai Ubuntu Server, bukan Mint.</p>
+  </div>
+  <div class="col" style="flex:1">
+   <div class="card row" style="align-items:center"><div class="big" style="width:100px">37%</div>TPS lebih tinggi: Docker vs Containerd (MySQL, 100 thread)</div>
+   <div class="card row" style="align-items:center"><div class="big" style="width:100px">70%</div>RPS lebih tinggi: Docker (OpenFaaS, konkurensi 200)</div>
+   <div class="card row" style="align-items:center"><div class="big" style="width:100px">K3s</div>Distribusi Kubernetes terbaik secara keseluruhan</div>
+  </div>
+ </div>
+</section>
+
+<section class="s t-fade">
+ <div class="chip">DESKTOP VS MOBILE</div><h2>Perbedaan OS laptop/PC dan mobile</h2>
+ <table>
+  <tr><th>Aspek</th><th>Desktop OS (Linux Mint)</th><th>Mobile OS (Android, iOS)</th></tr>
+  <tr><td>Tujuan</td><td>Komputasi dan produktivitas penuh</td><td>Portabilitas dan komunikasi</td></tr>
+  <tr><td>Multitasking</td><td>Penuh, banyak aplikasi aktif</td><td>Proses latar dibatasi (baterai)</td></tr>
+  <tr><td>Perangkat keras</td><td>CPU x86, HDD/SSD, periferal</td><td>CPU ARM, flash, sensor</td></tr>
+  <tr><td>Instal aplikasi</td><td>Package manager dan repositori</td><td>Toko aplikasi per platform</td></tr>
+  <tr><td>Daya</td><td>Sesuai kebutuhan laptop/PC</td><td>Fokus pada efisiensi baterai</td></tr>
+ </table>
+ <div class="bar" style="margin-top:22px">Android juga berbasis kernel Linux: bedanya ada di lapisan atas kernel.</div>
+</section>
+
+<section class="s t-splitv">
+ <div class="chip">DESKTOP VS MOBILE</div><h2>Android, iOS, dan HarmonyOS</h2>
+ <div class="row" style="height:350px">
+  <div class="card" style="flex:1"><div class="ct" style="font-size:22px">Android</div><ul><li>Dirilis Google, 2008</li><li>Kode terbuka lewat AOSP</li><li>Berbasis kernel Linux</li></ul></div>
+  <div class="card" style="flex:1"><div class="ct" style="font-size:22px">iOS</div><ul><li>Milik Apple</li><li>Sumber tertutup</li><li>Varian UNIX</li></ul></div>
+  <div class="card d" style="flex:1.3"><div class="ct" style="font-size:22px;color:var(--g2)">HarmonyOS</div><ul><li>Huawei, untuk banyak perangkat pintar</li><li>Terdistribusi: DSoftBus dan Super Device</li><li>NEXT: aplikasi native, tanpa APK Android</li><li>Klaim vendor perlu uji independen</li></ul></div>
+ </div>
+</section>
+
+<section class="s t-zoom">
+ <div class="chip">TREN RISET</div><h2>Arah riset OS ke depan</h2>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+  <div class="card row"><div class="num">1</div><div><div class="ct">AI dan OS</div><span class="mu">AI untuk OS dan OS untuk AI (Zhang dkk., 2024)</span></div></div>
+  <div class="card row"><div class="num">2</div><div><div class="ct">OS berpusat pada agen</div><span class="mu">Konsep ACOS (Jia dkk., 2024)</span></div></div>
+  <div class="card row"><div class="num">3</div><div><div class="ct">Mikrokernel</div><span class="mu">HarmonyOS NEXT dan sistem multi-perangkat</span></div></div>
+  <div class="card row"><div class="num">4</div><div><div class="ct">Cloud-native</div><span class="mu">Virtualisasi, container, orkestrasi, dan ML (Aqasizade dkk., 2024)</span></div></div>
+ </div>
+ <div class="bar" style="margin-top:20px">Bagi Mint: perubahan kemungkinan datang dari hulu, lewat Ubuntu (penafsiran penulis).</div>
+</section>
+
+<section class="s dark t-fade">
+ <div class="dot1" style="left:-110px;bottom:-130px;width:330px;height:330px;opacity:.2"></div>
+ <div class="row" style="height:100%;align-items:center;gap:36px">
+  <div style="flex:1"><div style="font:700 46px Cambria,serif">Terima Kasih</div><div style="color:var(--g2);font-size:22px;margin-top:10px">Ada pertanyaan?</div></div>
+  <div class="card" style="flex:1.2;background:var(--dk2);color:#fff;padding:26px">
+   <div class="chip" style="color:var(--g2)">KESIMPULAN</div>
+   <ul style="margin:8px 0 18px"><li>Mint terukur lebih hemat dari Windows 10 (CPU 1,8% vs 5%, RAM 24% vs 41%) pada satu PC</li><li>Optimasi: ukur bottleneck, rapikan program latar, pilih edisi yang pas</li><li>Mint cocok sebagai komputer pengelola; node server lebih pas Ubuntu Server</li><li>Tren: AI di OS, agen, mikrokernel, cloud-native</li></ul>
+   <div class="chip" style="color:var(--g2)">SARAN</div>
+   <p style="margin-top:6px">Uji langsung di beberapa perangkat dengan Phoronix Test Suite.</p>
+  </div>
+ </div>
+</section>
+
+</div>
+<div id="nav"><button id="p">‹</button><span id="c"></span><button id="n">›</button><button id="f" title="Layar penuh">⛶</button></div>
+<script>
+const st=document.getElementById('stage'),sl=[...document.querySelectorAll('.s')],c=document.getElementById('c');
+let i=0;
+function fit(){const k=Math.min(innerWidth/1000,(innerHeight-44)/562);st.style.transform='translate(-50%,-50%) scale('+k+')';}
+function go(n){i=Math.max(0,Math.min(sl.length-1,n));sl.forEach(s=>{s.classList.remove('active');s.className=s.className.replace(/t-(\w+)/,(m,t)=>m)});
+ const s=sl[i];void s.offsetWidth;s.classList.add('active');c.textContent=(i+1)+' / '+sl.length;history.replaceState(null,'','#'+(i+1));}
+document.getElementById('n').onclick=()=>go(i+1);document.getElementById('p').onclick=()=>go(i-1);
+document.getElementById('f').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}
+ if(['ArrowLeft','PageUp','Backspace'].includes(e.key))go(i-1);if(e.key==='f')document.getElementById('f').click();});
+st.addEventListener('click',e=>go(e.clientX>innerWidth/2?i+1:i-1));
+addEventListener('resize',fit);fit();go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
